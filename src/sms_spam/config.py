@@ -14,3 +14,5 @@ SEED: int = PARAMS["project"]["seed"]
 RAW_DIR = PROJECT_ROOT / PARAMS["data"]["raw_dir"]
 INTERIM_DIR = PROJECT_ROOT / PARAMS["data"]["interim_dir"]
 PROCESSED_DIR = PROJECT_ROOT / PARAMS["data"]["processed_dir"]
+
+FIG_DIR = PROJECT_ROOT/ "reports" / "figures"
