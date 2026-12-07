@@ -37,4 +37,4 @@ def save_splits(train: pd.DataFrame, val: pd.DataFrame, test: pd.DataFrame) -> N
     """Save the splits (message + target) to data/processed."""
     PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
     for name, part in [("train", train), ("val", val), ("test", test)]:
-        part[["message", "target"]].to_csv(PROCESSED_DIR / f"{name}.csv", index=False)
+        part[["label", "message", "target"]].to_csv(PROCESSED_DIR / f"{name}.csv", index=False)
