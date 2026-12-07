@@ -15,3 +15,8 @@ split:
 labels:
   ham: 0
   spam: 1
+
+classic:
+  C: 1.0
+  class_weight: balanced
+  threshold: -0.2
