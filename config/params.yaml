@@ -1,0 +1,17 @@
+project:
+  seed: 42
+
+data:
+  source_url: https://archive.ics.uci.edu/static/public/228/sms+spam+collection.zip
+  raw_dir: data/raw
+  raw_file: SMSSpamCollection
+  interim_dir: data/interim
+  processed_dir: data/processed
+
+split:
+  val_size: 0.15
+  test_size: 0.15
+
+labels:
+  ham: 0
+  spam: 1

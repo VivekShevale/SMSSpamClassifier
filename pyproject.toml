@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sms-spam"
+version = "0.1.0"
+description = "SMS spam detection with classic NLP and DistilBERT"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pandas>=2.2",
+    "numpy>=1.26",
+    "scikit-learn>=1.5",
+    "nltk>=3.9",
+    "pyyaml>=6.0",
+    "joblib>=1.4",
+]
+
+[project.optional-dependencies]
+nlp-gpu = ["transformers>=4.45", "accelerate>=1.0", "datasets>=3.0"]
+notebooks = ["jupyterlab>=4.2", "ipykernel>=6.29", "matplotlib>=3.9", "seaborn>=0.13", "wordcloud>=1.9"]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

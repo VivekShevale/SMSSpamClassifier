@@ -1,1 +1,1 @@
-# SMSSpamClassifier
+# SMS Spam Detection
