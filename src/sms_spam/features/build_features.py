@@ -28,12 +28,24 @@ def hand_features(msgs) -> pd.DataFrame:
 def build_features() -> FeatureUnion:
     """Word TF-IDF on cleaned text + char n-gram TF-IDF on raw text + scaled hand features."""
     word = make_pipeline(
-        FunctionTransformer(clean_series),
+        FunctionTransformer(clean_series, feature_names_out=text_feature_name),
         TfidfVectorizer(ngram_range=(1, 2), min_df=2),
     )
     char = TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), min_df=3)
     hand = make_pipeline(
-        FunctionTransformer(hand_features),
+        FunctionTransformer(hand_features, feature_names_out=hand_feature_names),
         MinMaxScaler(),
     )
     return FeatureUnion([("word", word), ("char", char), ("hand", hand)])
+
+HAND_FEATURES = ["n_chars", "n_digits", "upper_ratio", "n_exclaim", "n_ellipsis", "has_url", "has_currency"]
+
+
+def text_feature_name(transformer, input_features):
+    """Name of the single text column produced by clean_series."""
+    return ["message"]
+
+
+def hand_feature_names(transformer, input_features):
+    """Column names produced by hand_features."""
+    return HAND_FEATURES
