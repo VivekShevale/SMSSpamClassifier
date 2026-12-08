@@ -16,3 +16,4 @@ INTERIM_DIR = PROJECT_ROOT / PARAMS["data"]["interim_dir"]
 PROCESSED_DIR = PROJECT_ROOT / PARAMS["data"]["processed_dir"]
 
 FIG_DIR = PROJECT_ROOT/ "reports" / "figures"
+MODELS_DIR = PROJECT_ROOT / "models"
